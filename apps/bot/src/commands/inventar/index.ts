@@ -1,0 +1,2 @@
+export { inventar } from './inventar';
+

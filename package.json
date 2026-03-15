@@ -1,0 +1,24 @@
+{
+  "name": "codepro-rp-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "CodePRO RP System - Discord Roleplay Bot + API + Web Dashboard",
+  "author": "CodePRO",
+  "license": "UNLICENSED",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:bot": "cd apps/bot && npm run dev",
+    "dev:api": "cd apps/api && npm run dev",
+    "dev:web": "cd apps/web && npm run dev"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "packageManager": "yarn@4.13.0"
+}

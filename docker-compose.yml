@@ -1,0 +1,73 @@
+ocker-compose.yml</path>
+<parameter name="content">version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: codepro-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-password}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - codepro-network
+
+  bot:
+    build:
+      context: .
+      dockerfile: apps/bot/Dockerfile
+    container_name: codepro-bot
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - apps/bot/.env
+    networks:
+      - codepro-network
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: codepro-api
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - apps/api/.env
+    networks:
+      - codepro-network
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    container_name: codepro-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    env_file:
+      - apps/web/.env
+    networks:
+      - codepro-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  codepro-network:
+    driver: bridge
